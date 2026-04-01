@@ -5,12 +5,13 @@ namespace App\Http\Controllers;
 
 // Import the Request class from Laravel's HTTP component for handling requests
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View;
 
 // Define the UserController class that extends Laravel's base Controller class
 class UserController extends Controller
 {
     // index() method: Handles the /user route and returns the home view
-    function index(){
+    function home(){
         // Renders the 'home.blade.php' view from the resources/views directory
         return view('home');
     }
@@ -29,6 +30,38 @@ class UserController extends Controller
     }
 
     function getAdmin(){
-        return view('admin.login');
+        if(View::exists('admin.login')){
+            return view('admin.login');
+        }else {
+            echo "Admin login page not found";
+        }
+        
+    }
+
+    function userHome(){
+        $name="Anirudh";
+        $users = ['Anirudh', 'John', 'Jane', 'Bob'];
+        return view('userhome', ["name" => $name, 'users' => $users]);
+    }
+
+    function userAbout(){
+        return view('about');
+    }
+
+    function addUser(Request $request){
+        echo "$request->name";
+        echo"<br>";
+        echo "$request->email";
+        echo"<br>";
+        echo "$request->password";
+        echo"<br>";
+        print_r($request->skill);
+        echo"<br>";
+        echo "$request->gender";
+        echo"<br>";
+        echo "$request->city";
+        echo"<br>";
+        echo "$request->age";
+        echo"<br>";
     }
 }
